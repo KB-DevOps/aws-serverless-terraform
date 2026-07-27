@@ -1,11 +1,11 @@
 resource "aws_s3_bucket" "app_bucket" {
-  bucket = "angularapplication1996"  # Must be globally unique; change if taken (e.g., add your initials or random suffix)
+  bucket = "angularapplication1996" # Must be globally unique; change if taken (e.g., add your initials or random suffix)
 }
 resource "aws_s3_bucket_website_configuration" "app_bucket_website" {
   bucket = aws_s3_bucket.app_bucket.id
 
   index_document {
-    suffix = "index.html"  # Assuming index.html is the entry point; change if different
+    suffix = "index.html" # Assuming index.html is the entry point; change if different
   }
 }
 
