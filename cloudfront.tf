@@ -11,7 +11,7 @@ resource "aws_cloudfront_distribution" "app_distribution" {
     domain_name              = aws_s3_bucket.app_bucket.bucket_regional_domain_name
     origin_access_control_id = aws_cloudfront_origin_access_control.app_oac.id
     origin_id                = "s3-origin"
-    origin_path              = ""  # Leave blank as per instructions
+    origin_path              = "" # Leave blank as per instructions
   }
 
   enabled             = true
@@ -40,7 +40,7 @@ resource "aws_cloudfront_distribution" "app_distribution" {
   # No WAF as per "Do not enable security protections"
   web_acl_id = null
 
-  price_class = "PriceClass_100"  # Default; adjust if needed
+  price_class = "PriceClass_100" # Default; adjust if needed
 
   restrictions {
     geo_restriction {
@@ -63,8 +63,8 @@ resource "aws_s3_bucket_policy" "app_bucket_policy" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid       = "AllowCloudFrontServicePrincipal"
-        Effect    = "Allow"
+        Sid    = "AllowCloudFrontServicePrincipal"
+        Effect = "Allow"
         Principal = {
           Service = "cloudfront.amazonaws.com"
         }

@@ -35,7 +35,7 @@ resource "aws_api_gateway_integration" "health_get_integration" {
   rest_api_id             = aws_api_gateway_rest_api.application_api.id
   resource_id             = aws_api_gateway_resource.health.id
   http_method             = aws_api_gateway_method.health_get.http_method
-  integration_http_method = "POST"  # Required for Lambda proxy
+  integration_http_method = "POST" # Required for Lambda proxy
   type                    = "AWS_PROXY"
   uri                     = aws_lambda_function.serverless_lambda.invoke_arn
 }
@@ -199,11 +199,11 @@ resource "aws_api_gateway_method_response" "users_options_response" {
   }
 }
 
-resource "aws_api_gateway_integration_response" "users_options_integration_response" {
+resource "aws_api_gateway_integration_response" "users_options_response" {
   rest_api_id = aws_api_gateway_rest_api.application_api.id
   resource_id = aws_api_gateway_resource.users.id
   http_method = aws_api_gateway_method.users_options.http_method
-  status_code = aws_api_gateway_method_response.users_options_response.status_code
+  status_code = "200"
 
   response_parameters = {
     "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
@@ -266,6 +266,6 @@ resource "aws_api_gateway_stage" "register_stage" {
 
 # Output the Invoke URL
 output "api_invoke_url" {
-  value = "${aws_api_gateway_stage.register_stage.invoke_url}"
+  value       = aws_api_gateway_stage.register_stage.invoke_url
   description = "The root URL for the API (e.g., https://<api-id>.execute-api.<region>.amazonaws.com/register)"
 }
